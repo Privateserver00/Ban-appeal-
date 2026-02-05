@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roblox Ban Appeal</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #121212;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container {
+    background: #1b1b1b;
+    max-width: 420px;
+    width: 100%;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.7);
+}
+
+.logo {
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+}
+.logo span {
+    color: #ff4c4c;
+}
+
+h2 {
+    text-align: center;
+    color: #ccc;
+    margin-bottom: 20px;
+}
+
+label {
+    font-size: 14px;
+    color: #aaa;
+}
+
+input, textarea {
+    width: 100%;
+    background: #2a2a2a;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+textarea {
+    resize: none;
+    height: 120px;
+}
+
+button {
+    width: 100%;
+    background: #ff4c4c;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff2e2e;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="logo">ROBLOX <span>Appeal</span></div>
+    <h2>Ban Appeal Form</h2>
+
+    <label>Username</label>
+    <input id="username" placeholder="Roblox Username">
+
+    <label>Full Game Name</label>
+    <input id="game" placeholder="Example: Blox Fruits">
+
+    <label>Description</label>
+    <textarea id="desc" placeholder="Explain your appeal..."></textarea>
+
+    <button onclick="sendAppeal()">Submit Appeal</button>
+  <!-- Add this inside the .container div, below the Submit button -->
+<div class="note">
+    Appeals are reviewed by Roblox Moderation.<br>
+    Response time may take several days.
+</div>
+</div>
+
+<script>
+const webhookURL = "https://discord.com/api/webhooks/1468186350028198034/4gluzci-MBb81bObSQ4XnZik9Jt6L9HZ7BNhDOQCx-UiqBWPk0jIXVhge0gQ7bFqbWI8";
+
+function sendAppeal() {
+    const username = document.getElementById("username").value;
+    const game = document.getElementById("game").value;
+    const desc = document.getElementById("desc").value;
+
+    if (!username || !game || !desc) {
+        alert("Please fill out all fields.");
+        return;
+    }
+
+    const data = {
+        content: "**🟥 New Roblox Ban Appeal Submitted**",
+        embeds: [
+            {
+                color: 16711680,
+                fields: [
+                    { name: "👤 Username", value: username, inline: false },
+                    { name: "🎮 Game", value: game, inline: false },
+                    { name: "📝 Description", value: desc, inline: false }
+                ],
+                footer: {
+                    text: "Roblox Appeal System"
+                },
+                timestamp: new Date()
+            }
+        ]
+    };
+
+    fetch(webhookURL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    })
+    .then(() => {
+        alert("Appeal submitted successfully!");
+        document.getElementById("username").value = "";
+        document.getElementById("game").value = "";
+        document.getElementById("desc").value = "";
+    })
+    .catch(() => {
+        alert("Failed to submit appeal.");
+    });
+}
+</script>
+
+</body>
+</html>
